@@ -1,5 +1,7 @@
 # Insta Reply Agent
 
+**Live:** https://instagram-message-agent.vercel.app/
+
 An AI agent that writes replies to Instagram DMs and comments for small businesses. The owner checks each reply, edits it if needed and sends it, so nothing goes out without them, unless they turn on auto send for simple stuff like price questions.
 
 I built this for a real shop that posts product reels and gets the same questions again and again in DMs and comments ("price?", "available?", "do you deliver to Pune?"). The main thing I cared about was the AI answering **correctly from the shop's own data**, and using **as few tokens as possible** for it, since everything runs on free tiers.
@@ -106,7 +108,7 @@ If the threshold ever drops the right answer, the model doesn't make something u
 **Guardrails after the model**
 
 - Any price in the reply has to appear in the knowledge the model was actually shown, otherwise it's flagged. That's stricter than checking the whole knowledge base.
-- Confidence under 0.6 goes to a human. Auto send needs 0.8 or more, and only for intents the owner allowed.
+- Confidence under 0.6 goes to a human. Auto send needs 0.8 or more. The owner picks which intents go out on their own, or turns it on for all DMs or all comments, but complaints, refunds, collabs and anything flagged still wait for them.
 - Blocked words, length limits (Instagram counts bytes, so Hindi and emoji use more), empty replies.
 
 **Context, but not too much**
@@ -157,8 +159,4 @@ Needs Node 24+.
 4. Copy `.env.example` to `.env.local` and fill it in. A free Gemini key from Google AI Studio is enough to start. The Instagram values can wait.
 5. Run `npm run dev` and `npm run dev:inngest` in two terminals and open http://localhost:3000.
 
-The account with the `ADMIN_EMAIL` email gets the admin pages: clients (approve or stop accounts), usage, system health, and test tools, which sends signed fake webhooks into the app so the whole flow can be tried without a Meta app. Sample files for a test shop are in `samples/test-business/`.
-
-## Status
-
-Everything above is built and tested with the fake webhooks. Next is testing with a real Meta app and Instagram account, then a pilot with the shop.
+The account with the `ADMIN_EMAIL` email gets the admin pages: clients (approve or stop accounts), usage, system health, and a simulator that sends signed webhooks into the app so the whole flow can be tried without a Meta app. Sample files for a test shop are in `samples/test-business/`.
